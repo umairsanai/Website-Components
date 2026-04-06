@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style></style>
+        <title>Error Message</title>
+        <style>
+          * {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+          }
+          html {
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+          }
+          body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            width: 100vw;
+          }
+          .error-container {
+            width: 60vw;
+            display: flex;         
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0 0 0;
+            height: 45px;
+            border-radius: 4px;
+            font-size: 19px;
+            color: white;
+            background-color: rgb(62, 62, 62);
+            transition: 0.2s;
+          }
+          .error-close-button {
+            position: absolute;
+            right: 22vw;
+            top: 33px;
+            border: none;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+            background-color: transparent;
+          }
+          .error-border-line {
+            height: 4px;
+            width: 60vw;
+            background-color: rgb(235, 10, 10);
+            position: absolute;
+            top: 68px;
+            animation: error-border 2s linear 0s 1 normal forwards;            
+          }
+          .fade {
+            transition: 0.2s;
+            opacity: 0;
+          }
+          .hide {
+            display: none;
+          }
+          @keyframes error-border {
+            0% {
+              left: 20vw;
+              width: 60vw;
+            }
+            100% {
+              left: 20vw;
+              width: 0;
+            }
+          }
+
+        </style>
+
+      </head>
+      <body>
+        <div class="error-container">
+          <div class="error-text">Any Error Message</div>
+          <button class="error-close-button">&#x2715;</button>
+          <div class="error-border-line"></div>
+        </div>
+
+        <script src="script.js"></script>        
+      </body>
+</html>

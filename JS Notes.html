@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Practice</title>
+    <style>
+      .heading {
+        font-size: 35px;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        text-align: center;
+        font-family: Arial;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 class="heading">Welcome!</h2>
+    <script>
+      // To Round a Number
+      let aNumber = 22.9;
+      aNumber = Math.round(22.9);
+      console.log(aNumber);
+
+      aNumber = Math.floor(22.9);
+      console.log(aNumber);
+
+      aNumber = Math.ceil(22.9);
+      console.log(aNumber);
+
+      // To start the text from new line, we use
+      // '\n' before it.
+      let newLine = "Umair \nAnwar";
+      console.log(newLine);
+
+      // Arrays:
+      let array = [88, "umair", "sanai"];
+      /* .splice() gets out value from array.
+        first argument in the splice method is for telling
+        from which index values should be removed.
+        Second argument in the splice method tells that
+        how much values should be removed from that index
+        If i put .splice(0,3), the values will be removed
+        starting from 1st value that has 0 index upto
+        the third value. because i put 3 after zero so,
+        3 values will be removed starting from 1st valu
+      */
+      array.splice(0, 2);
+      console.log(array);
+
+      // Inserts an item in the array whatever is given in argument.
+      array.push(99);
+      console.log(array);
+
+      // For storing, getting and removing the items from localStorage respectively.
+      localStorage.setItem("key", "string we want to save");
+      localStorage.getItem("key");
+      localStorage.removeItem("key");
+
+      let object = {
+        name: "umair",
+        age: 17,
+      };
+      console.log(object.age, object.name);
+      let functionInObject = {
+        function() {
+          console.log("Hello!");
+        },
+        method() {
+          console.log("None");
+        },
+      };
+      // How to call and write function inside an object
+      functionInObject.function();
+      functionInObject.method();
+
+      // How to write the functions:
+      function getNameInConsole(name, age) {
+        console.log(`Name: ${name} Age: ${age}`);
+      }
+
+      getNameInConsole();
+      getNameInConsole(undefined, 17);
+      getNameInConsole("Umair", 17);
+
+      // Shorter way to write functions: i.e. Arrow Functions
+      const func = () => {
+        console.log("This is arrow function");
+      };
+      func();
+
+      // Some methods to repeat code:
+      // 1. setTimeout();  This method repeats the code only one times after some time given after this arrow
+      // function in milliseconds
+      const settimeout = setTimeout(() => {
+        console.log("This is setTimeout method");
+      }, 2000);
+      /* This is stopped by a method clearTimeout(); and we have to pass a parameter in this method 
+      which is the variable in which we save settimeout method becauses everytime it runs it generates
+       an id which is stored in that variable (in this case that vaiable is settimeout) and 
+       this id (variable) will be passed into the cleartimeout method to stop that settimeout method.*/
+
+      /* If we want to repeat the code infinite times after 2seconds or whatever time we pass as parameter 
+   as done above, then we'll use setInterval() method and to stop that clearInterval() method.
+   All the rules like ID for stopping, syntax like passing the function in the method and giving time
+   is same as setTimeout method. The only difference is the word Interval instead of Timeout and this 
+   repeats the code infinite times. e.g.*/
+      let limit = 0;
+      const SetInterval = setInterval(() => {
+        if (limit < 3) {
+          console.log("This is setInterval method");
+          limit += 1;
+        } else {
+          clearInterval(SetInterval);
+        }
+      }, 3000);
+      // This will run the code only 2 times.
+
+      // Loops:    * Loops and functions create 'Scoping'
+      // 1. For Loop:
+      for (let i = 1; i <= 10; i++) {
+        console.log(i);
+        if (i === 3) {
+          continue; // Skips this number printing in console.
+        }
+        if (i === 4) {
+          break; // Breaks the loop
+        }
+      }
+      // 2. While Loop:
+      let j = 5;
+      while (j < 10) {
+        console.log(j);
+        j++;
+      }
+
+      // Some ways for sorting and working with arrys:
+      // .filter() && .map().
+      let array2 = [2, -1, 7];
+      console.log(
+        array2.filter((value, i) => {
+          if (value >= 0) {
+            return true;
+          } else {
+            return false;
+          }
+        })
+      );
+      // The code below from 149 to 153 does the same thing as
+      // the code from 139 to 147. It's just a shortcut method.
+      console.log(
+        array2.filter((value) => {
+          return value >= 0;
+        })
+      );
+      let arrayToDouble = [2, 3, 4];
+      console.log(
+        arrayToDouble.map((value) => {
+          return value * 2;
+        })
+      );
+      let limit2 = 0;
+      let removeEggs = (array) => {
+        let newArray = array.filter((value) => {
+          if (value === "eggs" && limit2 < 2) {
+            limit2 += 1;
+            return false;
+          } else {
+            return true;
+          }
+        });
+        console.log(newArray);
+      };
+      removeEggs(["eggs", "umair", "apple", "eggs", "ham"]);
+    </script>
+  </body>
+</html>

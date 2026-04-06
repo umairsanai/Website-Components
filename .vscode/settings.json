@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "set": "cpp",
+        "cmath": "cpp",
+        "complex": "cpp",
+        "cstdlib": "cpp",
+        "iostream": "cpp",
+        "thread": "cpp"
+    }
+}

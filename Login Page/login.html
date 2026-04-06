@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style></style>
+    <title>Login</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      body {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        padding: 70px 0 0 0;
+      }
+      input {
+        height: 40px;
+        width: 300px;
+        text-align: center;
+        border: 2px solid black;
+        border-radius: 7px;
+        font-size: 17px;
+        transition: 0.5s;
+      }
+      input:focus {
+        transition: 0.5s;
+        border-radius: 100px;
+      }
+      .login-container {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        justify-content: center;
+        align-items: center;
+        text-align-last: center;
+        position: relative;
+        top: -5%;
+      }
+      .submit {
+        height: 45px;
+        width: 160px;
+        font-size: 20px;
+        position: relative;
+        border-radius: 7px;
+        color: white;
+        background-color: black;
+        outline: 0;
+        border: 2px solid black;
+        transition: color 0.2s background-color 0.2s;
+        font-size: 22px;
+      }
+      .submit:hover {
+        color: black;
+        background-color: white;
+        border: 3px solid black;
+      }
+      .message {
+        margin: 50px 0 0 0;
+        font-size: 30px;
+        opacity: 1;
+        transition: 0.3s;
+      }
+      .hide {
+        visibility: 0;
+        opacity: 0;
+      }
+
+    </style>
+  </head>
+  <body>    
+    <div class="login-container">
+      <input class="username-input" spellcheck="false" placeholder="Username" type="text">
+      <input class="password-input" spellcheck="false" placeholder="Password" type="password">
+      <button id="submit" class="submit">Submit</button>
+      <div class="message hide">Logged In Successfully!</div>
+    </div>
+    <script src="login-script.js"></script>
+  </body>
+</html>

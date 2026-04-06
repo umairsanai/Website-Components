@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgb(53, 71, 86);
+}
+
+.main {
+    display: flex;
+    width: 650px;
+    height: 85vh;
+    justify-content: space-between;
+    border: 3px solid rgb(18, 38, 58);
+    background-color: rgb(43, 52, 60);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 0px 8px 0.5px rgb(4, 222, 238);
+}
+.player-1, .player-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    transition: all 0.3s ease-in-out;
+}
+.player-1 {
+    border-right: 2px solid white;
+}
+.current-score-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 60%;
+    padding: 2vh 0 5% 0;
+    height: 15%;
+    border: 1px solid black;
+    margin: 40vh 0 0 0;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    background-color: rgb(4, 161, 153);
+}
+.dice {
+    height: 120px;
+    width: 120px;
+    border: 1px solid black;
+    border-radius: 100px;
+    position: absolute;
+    top: 30vh;
+    background-color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+button {
+    height: 45px;
+    width: 110px;
+    font-size: 17px;
+    border-radius: 7px;
+    background-color: rgb(72, 103, 128);
+    outline: none;
+    border: 3px solid rgb(34, 57, 75);
+    position: absolute;
+    transition: 0.3s ease-in;
+}
+button:active {
+    margin: 4px 0 0 0;
+}
+
+.total-score {
+    margin: 4vh 0 0 0;
+    font-size: 60px;
+    font-weight: normal;
+}
+.current-score {
+    margin: 5px 0 0 0;
+    font-size: 30px;
+}
+.player-name {
+    margin: 7.5vh 0 0 0;
+}
+.new-game-btn {
+    top: 15vh;
+}
+.roll-btn {
+    top: 62vh;
+}
+.hold-btn {
+    top: 70vh;
+}
+.hide {
+    width: 0;
+    height: 0;
+    font-size: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+.turn {
+    transition: all 0.3s ease-in-out;
+    background-color: rgb(44, 88, 124);
+}
+.winner {
+    transition: all 0.3s ease-in-out;
+    background-color: rgba(215, 238, 4, 0.784);
+}

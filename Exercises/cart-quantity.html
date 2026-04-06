@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add to Cart</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 50px 0 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      button {
+        padding: 11px;
+        margin: 5px;
+        border-radius: 10px;
+        font-size: 23px;
+        border: 1px;
+        background-color: white;
+      }
+      .extra-adders-container {
+        width: 100%;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .show-quantity,
+      .add-one {
+        margin-right: 7px;
+        border: 3px solid rgb(202, 13, 13);
+        box-shadow: 0 0 7px 2px rgb(253, 161, 161);
+      }
+      .add-two,
+      .add-three,
+      .remove-two,
+      .remove-three {
+        border: 3px solid green;
+        box-shadow: 0 0 7px 3px rgb(177, 231, 152);
+      }
+      .remove-one,
+      .reset {
+        margin-right: 7px;
+        border: 3px solid rgb(238, 176, 7);
+        box-shadow: 0 0 7px 2px rgb(248, 205, 125);
+      }
+      .third-line-container {
+        width: 100%;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      class="show-quantity"
+      onclick="
+      showQuantity(); "
+    >
+      Show Quantity
+    </button>
+
+    <button
+      class="add-one"
+      onclick="
+     if (cartQuantity >= 10) {
+       alert('The Cart is full!');
+     } else {
+        cartQuantity++ ;  showQuantity();
+     }
+    "
+    >
+      Add to cart
+    </button>
+    <br />
+
+    <div class="extra-adders-container">
+      <button
+        class="add-two"
+        onclick="
+        if (cartQuantity === 9) {
+          quantitySpot.innerHTML = `Only ${10 - cartQuantity} item(s) can be added to cart!`;
+        } else if (cartQuantity >= 10 ) {
+          alert('The Cart is full!') ;
+        } else {
+        cartQuantity += 2 ; showQuantity();
+        }
+      "
+      >
+        +2
+      </button>
+      <button
+        class="add-three"
+        onclick="
+       if (cartQuantity >= 8 && cartQuantity <= 9) {
+        quantitySpot.innerHTML = `Only ${10 - cartQuantity} item(s) can be added to cart!`;
+       } else if (cartQuantity >= 10) {
+          alert('The Cart is full!');
+       } else {
+          cartQuantity += 3 ; showQuantity();
+       }
+      "
+      >
+        +3
+      </button>
+
+      <button
+        class="remove-two"
+        onclick="
+         if(cartQuantity >= 2) {
+          cartQuantity -= 2; showQuantity();
+        } else {
+          quantitySpot.innerHTML = 'Not enough items in the cart.';
+        }
+        "
+      >
+        -2
+      </button>
+      <button
+        class="remove-three"
+        onclick="
+        if(cartQuantity >= 3) {
+          cartQuantity -= 3; showQuantity();
+      } else {
+        quantitySpot.innerHTML = 'Not enough items in the cart.';
+      }
+        "
+      >
+        -3
+      </button>
+    </div>
+
+    <div class="third-line-container">
+      <button
+        class="remove-one"
+        onclick="
+       if (cartQuantity <= 0) {
+         alert('Cart is already empty!');
+       } else {
+          cartQuantity-- ; showQuantity();
+       }
+      "
+      >
+        Remove from Cart
+      </button>
+      <button
+        class="reset"
+        onclick="
+         cartQuantity = 0; showQuantity();
+      "
+      >
+        Reset Cart
+      </button>
+    </div>
+
+    <p id="cart-quantity"></p>
+
+    <script>
+      let cartQuantity = 0;
+      let quantitySpot = document.getElementById("cart-quantity");
+
+      function showQuantity() {
+        let quantitySpot = document.getElementById("cart-quantity");
+        quantitySpot.innerHTML = `Cart Quantity: ${cartQuantity}`;
+      }
+    </script>
+  </body>
+</html>

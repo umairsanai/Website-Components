@@ -1,0 +1,72 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: rgb(42, 42, 42);
+    z-index: 1;
+}
+
+.download-button {
+    width: 10%;
+    height: 7.5vh;
+    font-size: 25px;
+    min-width: 150px;
+    font-weight: bold;
+    margin: 50px 0 100px 0;
+    transition: 150ms;
+    border-radius: 7px;
+}
+.download-button:hover {
+    color: white;
+    border: 2px solid white;
+    background-color: rgb(42, 42, 42);
+}
+.pop-up {
+    display: flex;
+    background-color: white;
+    height: 200px;
+    width: 500px;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 7px;
+    z-index: 3;
+    opacity: 1;
+    transition: 0.5s;
+}
+.blur {
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    position: absolute;
+    left: 0;
+    top: 0;
+    backdrop-filter: blur(2px);
+    opacity: 1;
+    transition: 0.5s;
+}
+
+.pop-up-text {
+    position: relative;
+    top: 40%;
+    left: 5%;
+    font-size: 30px;
+}
+.close-button {
+    position: relative;
+    left: 14%;
+    top: 2%;
+    width: 6%;
+    height: 13%;
+    font-size: 20px;
+}
+.hide {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}

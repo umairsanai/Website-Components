@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three Buttons</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+      .buttons {
+        height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      button {
+        border: none;
+        padding: 13px;
+        font-weight: 600;
+        font-size: 19px;
+        border-radius: 7px;
+        cursor: pointer;
+        margin: 10px 10px 0 0;
+      }
+      .button_1 {
+        background-color: rgb(230, 230, 230);
+      }
+      .button_2 {
+        color: white;
+        background-color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="buttons">
+      <button class="gaming button_1" onclick="forGaming();">Gaming</button>
+      <button class="music button_1" onclick="forMusic()">Music</button>
+      <button class="tech button_1" onclick="forTech()">Tech</button>
+    </div>
+
+    <script>
+      const gaming = document.querySelector(".gaming");
+      const music = document.querySelector(".music");
+      const tech = document.querySelector(".tech");
+
+      function forGaming() {
+        if (gaming.classList.contains("button_1")) {
+          gaming.classList.remove("button_1");
+          gaming.classList.add("button_2");
+          music.classList.remove("button_2");
+          music.classList.add("button_1");
+          tech.classList.remove("button_2");
+          tech.classList.add("button_1");
+        } else if (gaming.classList.contains("button_2")) {
+          gaming.classList.remove("button_2");
+          gaming.classList.add("button_1");
+          music.classList.remove("button_2");
+          music.classList.add("button_1");
+          tech.classList.remove("button_2");
+          tech.classList.add("button_1");
+        }
+      }
+      function forMusic() {
+        if (music.classList.contains("button_1")) {
+          music.classList.remove("button_1");
+          music.classList.add("button_2");
+          gaming.classList.remove("button_2");
+          gaming.classList.add("button_1");
+          tech.classList.remove("button_2");
+          tech.classList.add("button_1");
+        } else if (music.classList.contains("button_2")) {
+          music.classList.remove("button_2");
+          music.classList.add("button_1");
+          gaming.classList.remove("button_2");
+          gaming.classList.add("button_1");
+          tech.classList.remove("button_2");
+          tech.classList.add("button_1");
+        }
+      }
+      function forTech() {
+        if (tech.classList.contains("button_1")) {
+          tech.classList.remove("button_1");
+          tech.classList.add("button_2");
+          gaming.classList.remove("button_2");
+          gaming.classList.add("button_1");
+          music.classList.remove("button_2");
+          music.classList.add("button_1");
+        } else if (tech.classList.contains("button_2")) {
+          tech.classList.remove("button_2");
+          tech.classList.add("button_1");
+          gaming.classList.remove("button_2");
+          gaming.classList.add("button_1");
+          music.classList.remove("button_2");
+          music.classList.add("button_1");
+        }
+      }
+    </script>
+  </body>
+</html>

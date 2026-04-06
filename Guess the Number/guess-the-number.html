@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <link rel="stylesheet" href="guess-the-number-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body id="body">
+    <div class = "main">
+        <div class="header">
+            <button class="again-button">Again</button>
+            <p class="limit-text">(Between 1 and 20)</p>
+        </div>
+        <h1 class="game-name">Guess My Number</h1>
+        <div class="graphic">
+            <div class="left-line"></div>
+            <div class="question-mark">?</div>
+            <div class="right-line"></div>
+        </div>
+        <div class="input-output">
+            <div class="input">
+                <input class="user-input"></input>
+                <button class="check-button">Check!</button> 
+            </div>
+            <div class="outcome">
+                <div class="verdict">Start Guessing...</div>
+                <div class="score-container">
+                    <span>💯 Score: </span>
+                    <span class="score-count">20</span>
+                </div>
+                <div class="highscore-container">
+                    <span>🎖️ Highscore: </span>
+                    <span class="highscore-count">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="guess-the-number-script.js"></script>
+</body>
+</html>

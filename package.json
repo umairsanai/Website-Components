@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "start": "parcel practice.html"
+  },
+  "dependencies": {
+    "lodash-es": "^4.17.21"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.0"
+  }
+}
